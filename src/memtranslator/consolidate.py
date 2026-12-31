@@ -3,8 +3,6 @@
 Each CASE is one extracted candidate plus its own retrieved top-3 memories.
 Lifecycle decisions stay local to the CASE; Store mutations are append-only
 ops produced by parse_consolidation_output.
-
-The archived GROUPS store-tidy pass lives in consolidate_tidy_backup.py.
 """
 from __future__ import annotations
 

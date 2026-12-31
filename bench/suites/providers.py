@@ -172,7 +172,7 @@ class V1Provider:
         return ops
 
     def consolidate(self, existing):
-        # GROUPS tidy consolidator archived to consolidate_tidy_backup.py.
+        # The GROUPS tidy consolidator was removed; nothing to tidy here.
         return []
 
     def reconcile(self, candidate, existing):

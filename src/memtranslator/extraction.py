@@ -4,8 +4,7 @@ Route A: CANDIDATE_EXTRACTION_SYSTEM + parse_candidate_output (no Store texts).
 Route B: B_EXTRACTION_SYSTEM + parse_feedback_ops (entries the patch used).
 
 The candidate-first CASE consolidator lives in consolidate.py.
-The archived GROUPS tidy pass lives in consolidate_tidy_backup.py.
-parse_ops / _index_block remain for that archive only.
+parse_ops / _index_block are leftovers of the removed GROUPS tidy pass.
 """
 from __future__ import annotations
 

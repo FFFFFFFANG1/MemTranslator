@@ -75,29 +75,6 @@ def test_ops_land_in_the_store_with_their_bucket(tmp_path):
     assert r.sources == ["结论先写"]
 
 
-# ---------- consolidation bucketing ----------
-
-def test_dedup_never_crosses_buckets(tmp_path):
-    """Two rules can share a facet word and still be different rules —
-    "cite sources" as a reasoning standard is not "cite in APA" as a format."""
-    from memtranslator.consolidate_tidy_backup import buckets as group
-    s = Store(tmp_path / "s.jsonl")
-    a = s.add("引用要给出处", bucket="reasoning_policy", key="cite.sourcing")
-    b = s.add("引用查证到一手来源", bucket="reasoning_policy", key="cite.sourcing")
-    c = s.add("引用用 APA 格式", bucket="output_contract", key="cite.format")
-    groups = [set(x.id for x in g) for g in group(s.active())]
-    assert {a.id, b.id} in groups
-    assert not any(c.id in g for g in groups)
-
-
-def test_same_key_different_bucket_stays_apart(tmp_path):
-    from memtranslator.consolidate_tidy_backup import buckets as group
-    s = Store(tmp_path / "s.jsonl")
-    s.add("权衡时算上 latency", bucket="reasoning_policy", key="tradeoff.axes")
-    s.add("给一张各维度对比表", bucket="deliverables", key="tradeoff.axes")
-    assert group(s.active()) == []      # same key, different bucket → no merge
-
-
 def test_prompt_describes_task_goal_for_vague_requests():
     from memtranslator.translate import TRANSLATOR_SYSTEM
     low = TRANSLATOR_SYSTEM.lower()

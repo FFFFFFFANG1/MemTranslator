@@ -30,9 +30,8 @@ persona-run drives a REAL `memtranslator.store.Store` on a private path under
 RUN_DIR; ops apply through the product store; `translate` receives the
 `context` third argument.
 
-Update 2026-08-12: the GROUPS store-tidy consolidator is archived
-(`consolidate_tidy_backup.py`) and is not invoked on the live product or E2E
-path.
+Update 2026-08-12: the GROUPS store-tidy consolidator is retired (since
+removed from the package) and is not invoked on the live product or E2E path.
 
 Update 2026-08-12 (B-side alignment): Route B can only judge entries a patch
 actually wove in (`update`/`retire` via `Store.apply_feedback_ops`); it cannot
